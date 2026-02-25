@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Controle de Cancela</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans p-6">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-700">Sistema IoT - Estacionamento</h1>
+            <div class="space-x-4">
+                <button onclick="window.location.href='http://localhost:8080/api/estacionamento/relatorio/excel'" 
+                        class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded shadow">
+                    📊 Baixar Excel
+                </button>
+
+                <button onclick="carregarDados()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow">
+                    🔄 Atualizar
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+                <h2 class="text-gray-500 text-sm font-bold uppercase tracking-wide">Vagas Disponíveis</h2>
+                <p id="vagas-count" class="text-4xl font-black text-gray-800 mt-2">--</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+                <h2 class="text-gray-500 text-sm font-bold uppercase tracking-wide">Total Entradas</h2>
+                <p id="entradas-count" class="text-4xl font-black text-gray-800 mt-2">--</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+                <h2 class="text-gray-500 text-sm font-bold uppercase tracking-wide">Total Saídas</h2>
+                <p id="saidas-count" class="text-4xl font-black text-gray-800 mt-2">--</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-8 border-t-4 border-indigo-500">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Entradas Hoje (Por Turno)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-indigo-50 p-4 rounded-lg">
+                    <p class="text-xs text-indigo-600 font-bold uppercase">1° Turno</p>
+                    <p id="turno-manha" class="text-3xl font-black text-gray-800 mt-1">--</p>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <p class="text-xs text-orange-600 font-bold uppercase">2° Turno</p>
+                    <p id="turno-tarde" class="text-3xl font-black text-gray-800 mt-1">--</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <p class="text-xs text-blue-600 font-bold uppercase">3° Turno</p>
+                    <p id="turno-noite" class="text-3xl font-black text-gray-800 mt-1">--</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-lg border border-gray-200">
+                    <p class="text-xs text-gray-600 font-bold uppercase">Total do Dia</p>
+                    <p id="total-dia" class="text-3xl font-black text-gray-800 mt-1">--</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="bg-blue-50 px-6 py-4 border-b border-blue-100">
+                    <h3 class="text-lg font-bold text-blue-800">Últimas Entradas</h3>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <ul id="lista-entradas" class="divide-y divide-gray-200">
+                        <li class="py-3 text-gray-500">Carregando dados...</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="bg-red-50 px-6 py-4 border-b border-red-100">
+                    <h3 class="text-lg font-bold text-red-800">Últimas Saídas</h3>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <ul id="lista-saidas" class="divide-y divide-gray-200">
+                        <li class="py-3 text-gray-500">Carregando dados...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
